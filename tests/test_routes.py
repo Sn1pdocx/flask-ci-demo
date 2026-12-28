@@ -34,3 +34,35 @@ def test_divide_by_zero(client):
 def test_divide_bad_params(client, query):
     resp = client.get(f"/api/divide{query}")
     assert resp.status_code == 400
+
+def test_stats_empty(client):
+    resp = client.get("/api/stats")
+
+    assert resp.status_code == 400
+    assert resp.get_json()["error"] == "Немає значень"
+
+
+def test_stats_single(client):
+    resp = client.get("/api/stats?v=5")
+
+    assert resp.status_code == 200
+    assert resp.get_json() == {
+        "count": 1,
+        "mean": 5.0,
+        "min": 5.0,
+        "max": 5.0,
+        "variance": 0.0
+    }
+
+
+def test_stats_multiple(client):
+    resp = client.get("/api/stats?v=2&v=4&v=6")
+
+    assert resp.status_code == 200
+    assert resp.get_json() == {
+        "count": 3,
+        "mean": 4.0,
+        "min": 2.0,
+        "max": 6.0,
+        "variance": 4.0
+    }

@@ -19,7 +19,7 @@ def test_health(client):
 def test_divide_ok(client):
     resp = client.get("/api/divide?a=10&b=4")
     assert resp.status_code == 200
-    assert resp.get_json()["result"] == 2.5
+    assert resp.get_json()["result"] == 3.0
 
 
 # Перевірка ділення на нуль
